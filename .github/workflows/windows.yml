@@ -11,14 +11,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shell: [powershell, pwsh]
+        engine: [powershell.exe, pwsh.exe]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Run offline tests
-        shell: ${{ matrix.shell }}
-        run: .\tests\Run.ps1
+        shell: pwsh
+        run: ${{ matrix.engine }} -NoProfile -File .\tests\Run.ps1
       - name: Audit tracked sources
-        shell: ${{ matrix.shell }}
-        run: .\tests\SourceAudit.ps1
+        shell: pwsh
+        run: ${{ matrix.engine }} -NoProfile -File .\tests\SourceAudit.ps1
